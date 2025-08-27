@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>业余无线电台操作技术能力验证题库（2025年版）</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部导航 -->
+        <header class="header">
+            <h1>业余无线电台操作技术能力验证题库</h1>
+            <p class="subtitle">2025年版 - 生效日期：2025年10月1日</p>
+        </header>
+
+        <!-- 控制面板 -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="examType">题库类型：</label>
+                <select id="examType" class="select-input">
+                    <option value="full">全部题库</option>
+                    <option value="class_a">A类题库</option>
+                    <option value="class_b">B类题库</option>
+                    <option value="class_c">C类题库</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="questionJump">跳转到题目：</label>
+                <input type="number" id="questionJump" class="number-input" min="1" placeholder="题目序号">
+                <button id="jumpBtn" class="btn btn-secondary">跳转</button>
+            </div>
+            
+            <div class="control-group">
+                <button id="prevBtn" class="btn btn-primary">上一题</button>
+                <button id="nextBtn" class="btn btn-primary">下一题</button>
+            </div>
+        </div>
+
+        <!-- 题目信息栏 -->
+        <div class="question-info">
+            <span id="questionCounter" class="counter">第 1 题 / 共 0 题</span>
+            <span id="questionId" class="question-id"></span>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 加载状态 -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>正在加载题库数据...</p>
+            </div>
+
+            <!-- 错误信息 -->
+            <div id="error" class="error hidden">
+                <p>加载失败，请检查网络连接或数据文件</p>
+                <div class="error-suggestions">
+                    <h4>💡 建议解决方案：</h4>
+                    <ol>
+                        <li>使用HTTP服务器访问此页面（推荐）：
+                            <ul>
+                                <li>Python: <code>python -m http.server 8080</code></li>
+                                <li>Node.js: <code>npx serve .</code></li>
+                                <li>VS Code: 安装Live Server扩展</li>
+                            </ul>
+                        </li>
+                        <li>确认所有CSV文件在同一目录下</li>
+                        <li>检查文件是否完整且未损坏</li>
+                    </ol>
+                </div>
+                <button id="retryBtn" class="btn btn-secondary">重试</button>
+            </div>
+
+            <!-- 题目内容 -->
+            <div id="questionContent" class="question-content hidden">
+                <!-- 题目文本 -->
+                <div class="question-text">
+                    <div class="question-meta">
+                        <span class="chapter-info"></span>
+                        <span class="category-info"></span>
+                    </div>
+                    <h2 class="question-title"></h2>
+                    <div class="question-body"></div>
+                </div>
+
+                <!-- 题目图片 -->
+                <div class="question-image">
+                    <img id="questionImg" src="" alt="题目相关图片" class="hidden">
+                    <div id="noImagePlaceholder" class="no-image-placeholder hidden">
+                        <span>该题目无相关图片</span>
+                    </div>
+                </div>
+
+                <!-- 选项区域 -->
+                <div class="options">
+                    <div class="option-item">
+                        <span class="option-label">A.</span>
+                        <span class="option-text" id="optionA"></span>
+                    </div>
+                    <div class="option-item">
+                        <span class="option-label">B.</span>
+                        <span class="option-text" id="optionB"></span>
+                    </div>
+                    <div class="option-item">
+                        <span class="option-label">C.</span>
+                        <span class="option-text" id="optionC"></span>
+                    </div>
+                    <div class="option-item">
+                        <span class="option-label">D.</span>
+                        <span class="option-text" id="optionD"></span>
+                    </div>
+                </div>
+
+                <!-- 答案区域 -->
+                <div class="answer-section">
+                    <div class="correct-answer">
+                        <strong>正确答案：</strong>
+                        <span id="correctAnswer" class="answer-highlight"></span>
+                    </div>
+                    <button id="toggleAnswer" class="btn btn-answer">显示答案</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>数据来源：《新版业余无线电台操作技术能力验证题库（2025年版）》</p>
+            <p>GitHub: <a href="https://github.com/timxiedada/crac-amateur-radio-exam-questions-2025-csv" target="_blank">timxiedada/crac-amateur-radio-exam-questions-2025-csv</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
