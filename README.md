@@ -1,4 +1,6 @@
-# 2025业余无线电题库浏览器使用说明
+# 2025业余无线电题库使用说明
+
+![alt text](image.png)
 
 ## 功能特点
 
@@ -18,14 +20,19 @@
 - **键盘快捷键**：方向键、A/D键导航，空格键切换答案显示
 
 ## 运行环境
-1、nodejs或python2\3均可
-2、如果有nginx，也可以放到nginx访问
+1. nodejs或python2、python3均可，版本不限制
+2. 如果有nginx，也可以放到nginx访问
 
 ## 运行方式
-如果安装了nodejs的Windows用户，可以双击 `node_run.bat` 文件启动
-如果安装了python的Windows用户，可以双击 `py_run.bat` 文件启动
-如果以上都没有安装,也不准备安装，就下载nginx，文件放置到nginx下启动访问 `http://127.0.0.1/index.html`也行
+- 如果安装了nodejs的Windows用户，可以双击 `node_run.bat` 文件启动，输入1，正常情况下浏览器会自动打开http://localhost:8080/。
+**如果不会自动打开，就手动打开浏览器，地址栏输入http://localhost:8080/访问**
+![alt text](image-1.png)
 
+
+- 如果安装了python的Windows用户，可以双击 `py_run.bat` 文件启动，输入1
+![alt text](image-2.png)
+
+- 如果以上都没有安装,也不准备安装，就下载nginx，文件放置到nginx下启动访问 `http://127.0.0.1/index.html`也行
 
 ### 🎮 操作指南
 #### 基本操作
