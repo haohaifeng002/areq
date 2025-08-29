@@ -24,9 +24,11 @@
 2. 如果有nginx，也可以放到nginx访问
 
 ## 运行方式
-- 如果安装了nodejs的Windows用户，可以双击 `node_run.bat` 文件启动，输入1，正常情况下浏览器会自动打开http://localhost:8080/。
-**如果不会自动打开，就手动打开浏览器，地址栏输入http://localhost:8080/访问**
+- 如果安装了nodejs的Windows用户，可以双击 `node_run.bat` 文件启动，输入1，正常情况下浏览器会自动打开 `http://localhost:8080/`。
+**如果不会自动打开，就打开浏览器，地址栏输入** `http://localhost:8080/` **手动访问**
 ![alt text](image-1.png)
+
+![alt text](image-3.png)
 
 
 - 如果安装了python的Windows用户，可以双击 `py_run.bat` 文件启动，输入1
