@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>业余无线电题库</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script_mobile.js"></script>
+    <style>
+        /* 移动端特定样式优化 */
+        body {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .btn {
+            touch-action: manipulation;
+            min-height: 44px; /* iOS推荐的最小触摸目标大小 */
+        }
+        
+        input, select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+        
+        /* 防止双击缩放 */
+        * {
+            touch-action: manipulation;
+        }
+        
+        /* 隐藏滚动条但保持滚动功能 */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>业余无线电题库</h1>
+            <p class="subtitle">2025年版操作技术能力验证</p>
+        </header>
+
+        <!-- 控制面板 -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="examType">题库选择:</label>
+                <select id="examType">
+                    <option value="full">完整题库</option>
+                    <option value="class_a">A类题库</option>
+                    <option value="class_b">B类题库</option>
+                    <option value="class_c">C类题库</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="questionJump">跳转题号:</label>
+                <input type="number" id="questionJump" min="1" value="1">
+                <button id="jumpBtn" class="btn btn-secondary">跳转</button>
+            </div>
+            
+            <div class="control-group navigation-controls">
+                <button id="prevBtn" class="btn btn-secondary">上一题</button>
+                <button id="nextBtn" class="btn btn-secondary">下一题</button>
+            </div>
+        </div>
+
+        <!-- 题目信息栏 -->
+        <div class="question-info">
+            <div class="question-meta">
+                <span id="questionCounter" class="question-counter">题目加载中...</span>
+                <span id="questionId" class="question-id"></span>
+            </div>
+        </div>
+
+        <!-- 加载状态 -->
+        <div id="loading" class="loading" style="display: block;">
+            <div class="loading-spinner"></div>
+            <p>正在加载题库数据...</p>
+        </div>
+
+        <!-- 错误状态 -->
+        <div id="error" class="error" style="display: none;">
+            <div class="error-icon">⚠️</div>
+            <h3>加载失败</h3>
+            <p class="error-message">发生了未知错误</p>
+            <button id="retryBtn" class="btn btn-primary">重试</button>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div id="questionContent" class="main-content" style="display: none;">
+            <div class="question-content">
+                <div class="question-section">
+                    <div class="question-header">
+                        <span class="chapter-info"></span>
+                        <span class="category-info"></span>
+                    </div>
+                    
+                    <div class="question-text">
+                        <h2 class="question-title"></h2>
+                        <div class="question-body"></div>
+                    </div>
+                    
+                    <div class="question-options">
+                        <div class="option">
+                            <span class="option-label">A.</span>
+                            <span id="optionA" class="option-text"></span>
+                        </div>
+                        <div class="option">
+                            <span class="option-label">B.</span>
+                            <span id="optionB" class="option-text"></span>
+                        </div>
+                        <div class="option">
+                            <span class="option-label">C.</span>
+                            <span id="optionC" class="option-text"></span>
+                        </div>
+                        <div class="option">
+                            <span class="option-label">D.</span>
+                            <span id="optionD" class="option-text"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-section">
+                        <button id="toggleAnswer" class="btn btn-primary">显示答案</button>
+                        <div id="correctAnswer" class="correct-answer" style="display: none;"></div>
+                    </div>
+                </div>
+                
+                <div class="image-section">
+                    <img id="questionImg" class="question-image" alt="题目图片" style="display: none;">
+                    <div id="noImagePlaceholder" class="no-image-placeholder">
+                        <span>此题无配图</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>数据来源: <a href="https://github.com/your-repo/crac-amateur-radio-exam-questions-2025-csv" target="_blank">GitHub</a></p>
+            <p class="keyboard-shortcuts">快捷键: ← → 导航 | 空格键 显示/隐藏答案</p>
+        </footer>
+    </div>
+</body>
+</html>
